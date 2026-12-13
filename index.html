@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Las recetas de Ana</title>
+<style>
+  :root {
+    --papel: #fbf5e8;
+    --tinta: #5a3a22;
+    --terracota: #b5603c;
+    --suave: #9a8470;
+    --linea: #e6d9bf;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 190px; }
+  body {
+    margin: 0; background: var(--papel); color: var(--tinta);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10; background: var(--papel);
+    border-bottom: 1px solid var(--linea);
+    padding: 14px 16px 10px; text-align: center;
+  }
+  h1 { margin: 0 0 10px; font-weight: normal; font-style: italic; font-size: clamp(26px, 6vw, 38px); }
+  .buscador { max-width: 520px; margin: 0 auto; position: relative; }
+  .buscador input {
+    width: 100%; font: inherit; font-size: 17px; color: var(--tinta);
+    padding: 11px 40px 11px 16px; border: 1.5px solid var(--terracota);
+    border-radius: 999px; background: #fffdf7; outline: none;
+  }
+  .buscador input:focus { box-shadow: 0 0 0 3px rgba(181, 96, 60, .2); }
+  .buscador button {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: 0; background: none; color: var(--suave); font-size: 20px; cursor: pointer; display: none;
+  }
+  .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .chip {
+    font: inherit; font-size: 14px; color: var(--tinta); background: transparent;
+    border: 1px solid var(--terracota); border-radius: 999px; padding: 5px 14px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--terracota); color: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 90px; }
+  .cuenta { text-align: center; color: var(--suave); font-size: 14px; font-style: italic; margin: 14px 0 0; }
+  h2 {
+    display: flex; align-items: center; gap: 14px; margin: 44px 0 6px;
+    font-weight: normal; font-style: italic; font-size: 24px; color: var(--terracota);
+  }
+  h2::before, h2::after { content: ""; flex: 1; border-top: 1px solid var(--terracota); opacity: .45; }
+  article { position: relative; padding: 26px 0 0; }
+  .sep { display: flex; align-items: center; gap: 14px; margin: 20px 0 4px; }
+  .sep::before, .sep::after { content: ""; flex: 1; border-top: 1px dotted var(--suave); opacity: .55; }
+  .sep img { width: 52px; height: auto; transform: rotate(var(--r)); }
+  .lateral { display: none; position: absolute; width: 78px; height: auto; pointer-events: none; }
+  @media (min-width: 1040px) { .lateral { display: block; } }
+  .caratula { text-align: center; margin: 26px 0 0; }
+  .caratula img { width: min(300px, 78%); height: auto; border-radius: 14px; box-shadow: 0 8px 26px rgba(90, 58, 34, .2); }
+  article .rotulo { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin: 0 0 4px; }
+  article img { display: block; width: 100%; height: auto; }
+  .vacio { text-align: center; font-style: italic; color: var(--suave); padding: 70px 0; font-size: 18px; }
+  mark { background: rgba(181, 96, 60, .22); color: inherit; border-radius: 3px; padding: 0 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Las recetas de Ana</h1>
+  <div class="buscador">
+    <input id="q" type="search" placeholder="Buscar receta…" autocomplete="off" aria-label="Buscar receta">
+    <button id="limpiar" type="button" aria-label="Borrar búsqueda">×</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <div class="caratula" id="caratula"><img src="img/caratula.webp" alt="Carátula: Las recetas de Ana" width="720" height="988"></div>
+  <p class="cuenta" id="cuenta"></p>
+  <div id="lista"></div>
+  <p class="vacio" id="vacio" hidden>No encontré ninguna receta con ese nombre.</p>
+</main>
+
+<script>
+const ICONOS = ["balanza", "batidora", "botella", "bowl", "cuchara", "cucharon", "cuchillo", "espatula", "espumadera", "gorro", "libro", "olla", "paellera", "pala-de-torta", "palo-de-amasar", "pava", "receta", "sarten-parrilla", "sarten-tapa", "tabla", "trinche"];
+const CATEGORIAS = [
+  { id: "salados", nombre: "Salados" },
+  { id: "dulces", nombre: "Dulces" },
+];
+
+// "Tarta", "tarta" y "Tártá" se buscan igual: sin mayúsculas ni tildes.
+const limpiar = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let recetas = [], categoria = "todas";
+const $ = id => document.getElementById(id);
+
+function resaltar(titulo, q) {
+  if (!q) return esc(titulo);
+  const i = limpiar(titulo).indexOf(q);
+  // limpiar() no cambia el largo del texto, así que los índices coinciden.
+  if (i < 0) return esc(titulo);
+  return esc(titulo.slice(0, i)) + "<mark>" + esc(titulo.slice(i, i + q.length)) + "</mark>" + esc(titulo.slice(i + q.length));
+}
+
+// número "al azar" pero siempre igual para la misma receta
+const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const icono = (id, salto = 0) => ICONOS[(hash(id) + salto) % ICONOS.length];
+
+function dibujar() {
+  const q = limpiar($("q").value);
+  $("limpiar").style.display = q ? "block" : "none";
+  const visibles = recetas.filter(r =>
+    (categoria === "todas" || r.cat === categoria) &&
+    (!q || limpiar(r.titulo + " " + r.extra).includes(q)));
+  let html = "";
+  for (const c of CATEGORIAS) {
+    const grupo = visibles.filter(r => r.cat === c.id);
+    if (!grupo.length) continue;
+    html += `<h2>${c.nombre}</h2>`;
+    for (const r of grupo) {
+      const hh = hash(r.id), lado = hh % 2 ? "left" : "right";
+      const lat = `<img class="lateral" aria-hidden="true" alt="" src="icons/${icono(r.id, 5)}.webp" ` +
+        `style="${lado}: -${96 + hh % 30}px; top: ${12 + hh % 55}%; transform: rotate(${(hh % 41) - 20}deg)">`;
+      html += `<article id="${r.id}">${lat}<p class="rotulo">${resaltar(r.titulo, q)}</p>` +
+        `<img src="${r.img}" width="${r.w}" height="${r.h}" loading="lazy" alt="Receta manuscrita: ${esc(r.titulo)}">` +
+        `<div class="sep" aria-hidden="true"><img alt="" src="icons/${icono(r.id)}.webp" style="--r: ${(hh % 25) - 12}deg"></div></article>`;
+    }
+  }
+  $("lista").innerHTML = html;
+  $("vacio").hidden = visibles.length > 0;
+  $("caratula").hidden = !!q || categoria !== "todas";   // la carátula se ve solo al abrir, no mientras se busca
+  $("cuenta").textContent = visibles.length === recetas.length
+    ? `${recetas.length} recetas` : `${visibles.length} de ${recetas.length} recetas`;
+}
+
+function armarChips() {
+  const opciones = [{ id: "todas", nombre: "Todas" }, ...CATEGORIAS];
+  $("chips").innerHTML = opciones.map(o =>
+    `<button class="chip" data-c="${o.id}" aria-pressed="${o.id === categoria}">${o.nombre}</button>`).join("");
+  $("chips").onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    categoria = b.dataset.c; armarChips(); dibujar();
+  };
+}
+
+fetch("recetas.json").then(r => r.json()).then(datos => {
+  recetas = datos.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
+  armarChips(); dibujar();
+});
+$("q").addEventListener("input", dibujar);
+$("limpiar").addEventListener("click", () => { $("q").value = ""; dibujar(); $("q").focus(); });
+</script>
+</body>
+</html>
