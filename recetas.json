@@ -177,7 +177,7 @@
   "extra": "",
   "img": "img/pollo-al-horno.webp",
   "w": 1100,
-  "h": 674
+  "h": 623
  },
  {
   "id": "milanesa-al-escalope",
@@ -186,7 +186,7 @@
   "extra": "",
   "img": "img/milanesa-al-escalope.webp",
   "w": 1100,
-  "h": 354
+  "h": 374
  },
  {
   "id": "tortilla",
@@ -195,7 +195,7 @@
   "extra": "papas huevo",
   "img": "img/tortilla.webp",
   "w": 1100,
-  "h": 614
+  "h": 623
  },
  {
   "id": "salsa",
@@ -204,7 +204,7 @@
   "extra": "tuco",
   "img": "img/salsa.webp",
   "w": 1100,
-  "h": 652
+  "h": 656
  },
  {
   "id": "tarta-de-zapallito",
@@ -213,7 +213,7 @@
   "extra": "torta",
   "img": "img/tarta-de-zapallito.webp",
   "w": 1100,
-  "h": 832
+  "h": 772
  },
  {
   "id": "torta-de-chorizo",
@@ -222,7 +222,7 @@
   "extra": "tarta",
   "img": "img/torta-de-chorizo.webp",
   "w": 1100,
-  "h": 1089
+  "h": 1013
  },
  {
   "id": "sopa-de-verdura",
@@ -231,7 +231,7 @@
   "extra": "",
   "img": "img/sopa-de-verdura.webp",
   "w": 1100,
-  "h": 1067
+  "h": 989
  },
  {
   "id": "cortes-de-carne",
@@ -240,7 +240,7 @@
   "extra": "churrasco nalga peceto cuadril osobuco",
   "img": "img/cortes-de-carne.webp",
   "w": 1100,
-  "h": 573
+  "h": 524
  },
  {
   "id": "papas-fritas",
@@ -249,7 +249,7 @@
   "extra": "",
   "img": "img/papas-fritas.webp",
   "w": 1100,
-  "h": 433
+  "h": 391
  },
  {
   "id": "polenta",
@@ -258,7 +258,7 @@
   "extra": "",
   "img": "img/polenta.webp",
   "w": 1100,
-  "h": 494
+  "h": 449
  },
  {
   "id": "arroz-con-pollo",
@@ -267,7 +267,7 @@
   "extra": "",
   "img": "img/arroz-con-pollo.webp",
   "w": 1100,
-  "h": 573
+  "h": 524
  },
  {
   "id": "milanesa",
@@ -276,7 +276,7 @@
   "extra": "",
   "img": "img/milanesa.webp",
   "w": 1100,
-  "h": 513
+  "h": 524
  },
  {
   "id": "milanesa-napolitana",
@@ -285,7 +285,7 @@
   "extra": "",
   "img": "img/milanesa-napolitana.webp",
   "w": 1100,
-  "h": 335
+  "h": 299
  },
  {
   "id": "carne-al-horno",
@@ -294,7 +294,7 @@
   "extra": "asado",
   "img": "img/carne-al-horno.webp",
   "w": 1100,
-  "h": 573
+  "h": 524
  },
  {
   "id": "guiso",
@@ -303,7 +303,7 @@
   "extra": "fideos",
   "img": "img/guiso.webp",
   "w": 1100,
-  "h": 712
+  "h": 714
  },
  {
   "id": "prepizza",
@@ -312,7 +312,7 @@
   "extra": "pizza",
   "img": "img/prepizza.webp",
   "w": 1100,
-  "h": 494
+  "h": 449
  },
  {
   "id": "sopa",
@@ -321,7 +321,7 @@
   "extra": "zanahoria zapallo",
   "img": "img/sopa.webp",
   "w": 1100,
-  "h": 633
+  "h": 639
  },
  {
   "id": "pollo-frito",
@@ -330,6 +330,6 @@
   "extra": "",
   "img": "img/pollo-frito.webp",
   "w": 1100,
-  "h": 614
+  "h": 565
  }
 ]
