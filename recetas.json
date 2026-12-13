@@ -169,5 +169,167 @@
   "img": "img/budin-de-pan.webp",
   "w": 1100,
   "h": 766
+ },
+ {
+  "id": "pollo-al-horno",
+  "titulo": "Pollo al horno",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/pollo-al-horno.webp",
+  "w": 1100,
+  "h": 674
+ },
+ {
+  "id": "milanesa-al-escalope",
+  "titulo": "Milanesa al escalope",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/milanesa-al-escalope.webp",
+  "w": 1100,
+  "h": 354
+ },
+ {
+  "id": "tortilla",
+  "titulo": "Tortilla",
+  "cat": "salados",
+  "extra": "papas huevo",
+  "img": "img/tortilla.webp",
+  "w": 1100,
+  "h": 614
+ },
+ {
+  "id": "salsa",
+  "titulo": "Salsa",
+  "cat": "salados",
+  "extra": "tuco",
+  "img": "img/salsa.webp",
+  "w": 1100,
+  "h": 652
+ },
+ {
+  "id": "tarta-de-zapallito",
+  "titulo": "Tarta de zapallito",
+  "cat": "salados",
+  "extra": "torta",
+  "img": "img/tarta-de-zapallito.webp",
+  "w": 1100,
+  "h": 832
+ },
+ {
+  "id": "torta-de-chorizo",
+  "titulo": "Torta de chorizo",
+  "cat": "salados",
+  "extra": "tarta",
+  "img": "img/torta-de-chorizo.webp",
+  "w": 1100,
+  "h": 1089
+ },
+ {
+  "id": "sopa-de-verdura",
+  "titulo": "Sopa de verdura",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/sopa-de-verdura.webp",
+  "w": 1100,
+  "h": 1067
+ },
+ {
+  "id": "cortes-de-carne",
+  "titulo": "Cortes de carne (milanesa, churrasco, guiso)",
+  "cat": "salados",
+  "extra": "churrasco nalga peceto cuadril osobuco",
+  "img": "img/cortes-de-carne.webp",
+  "w": 1100,
+  "h": 573
+ },
+ {
+  "id": "papas-fritas",
+  "titulo": "Papas fritas",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/papas-fritas.webp",
+  "w": 1100,
+  "h": 433
+ },
+ {
+  "id": "polenta",
+  "titulo": "Polenta",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/polenta.webp",
+  "w": 1100,
+  "h": 494
+ },
+ {
+  "id": "arroz-con-pollo",
+  "titulo": "Arroz con pollo",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/arroz-con-pollo.webp",
+  "w": 1100,
+  "h": 573
+ },
+ {
+  "id": "milanesa",
+  "titulo": "Milanesa",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/milanesa.webp",
+  "w": 1100,
+  "h": 513
+ },
+ {
+  "id": "milanesa-napolitana",
+  "titulo": "Milanesa napolitana",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/milanesa-napolitana.webp",
+  "w": 1100,
+  "h": 335
+ },
+ {
+  "id": "carne-al-horno",
+  "titulo": "Carne al horno",
+  "cat": "salados",
+  "extra": "asado",
+  "img": "img/carne-al-horno.webp",
+  "w": 1100,
+  "h": 573
+ },
+ {
+  "id": "guiso",
+  "titulo": "Guiso",
+  "cat": "salados",
+  "extra": "fideos",
+  "img": "img/guiso.webp",
+  "w": 1100,
+  "h": 712
+ },
+ {
+  "id": "prepizza",
+  "titulo": "Prepizza",
+  "cat": "salados",
+  "extra": "pizza",
+  "img": "img/prepizza.webp",
+  "w": 1100,
+  "h": 494
+ },
+ {
+  "id": "sopa",
+  "titulo": "Sopa",
+  "cat": "salados",
+  "extra": "zanahoria zapallo",
+  "img": "img/sopa.webp",
+  "w": 1100,
+  "h": 633
+ },
+ {
+  "id": "pollo-frito",
+  "titulo": "Pollo frito",
+  "cat": "salados",
+  "extra": "",
+  "img": "img/pollo-frito.webp",
+  "w": 1100,
+  "h": 614
  }
 ]
