@@ -138,6 +138,7 @@ function dibujar() {
 }
 
 function armarChips() {
+  if (new Set(recetas.map(r => r.cat)).size < 2) { $("chips").style.display = "none"; return; }
   const opciones = [{ id: "todas", nombre: "Todas" }, ...CATEGORIAS];
   $("chips").innerHTML = opciones.map(o =>
     `<button class="chip" data-c="${o.id}" aria-pressed="${o.id === categoria}">${o.nombre}</button>`).join("");
