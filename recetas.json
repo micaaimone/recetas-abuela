@@ -101,7 +101,7 @@
  {
   "id": "pan-de-pancho",
   "titulo": "Pan de pancho",
-  "cat": "salados",
+  "cat": "dulces",
   "extra": "",
   "img": "img/pan-de-pancho.webp",
   "w": 1100,
@@ -182,7 +182,7 @@
  {
   "id": "pan-de-cebolla",
   "titulo": "Pan de cebolla",
-  "cat": "salados",
+  "cat": "dulces",
   "extra": "",
   "img": "img/pan-de-cebolla.webp",
   "w": 1100,
