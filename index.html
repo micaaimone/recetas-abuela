@@ -61,9 +61,14 @@
   article img { display: block; width: 100%; height: auto; }
   .vacio { text-align: center; font-style: italic; color: var(--suave); padding: 70px 0; font-size: 18px; }
   mark { background: rgba(181, 96, 60, .22); color: inherit; border-radius: 3px; padding: 0 2px; }
+  #puerta { display: none; text-align: center; padding: 90px 24px; color: var(--texto, #5a3a22); font-style: italic; }
+  #puerta h1 { font-weight: normal; margin: 16px 0 10px; }
+  body.cerrado #puerta { display: block; }
+  body.cerrado header, body.cerrado main { display: none; }
 </style>
 </head>
-<body>
+<body class="cerrado">
+<div id="puerta"><img src="icons/libro.webp" alt="" width="90"><h1>Las recetas de Ana</h1><p>Escaneá el QR que está en tu libro<br>para entrar a las recetas.</p></div>
 <header>
   <h1>Las recetas de Ana</h1>
   <div class="buscador">
@@ -142,10 +147,30 @@ function armarChips() {
   };
 }
 
-fetch("recetas.json").then(r => r.json()).then(datos => {
-  recetas = datos.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
-  armarChips(); dibujar();
-});
+// Puerta: el libro impreso trae un QR con una clave en la dirección (?k=...). Acá solo guardamos las huellas (SHA-256), no las claves.
+const HUELLAS = ["093cc5cf0244dbea407ca7dd654f54712ba2e4e4c393ec18d4faba2eb7a461eb", "f0971abda237e933c822e764691715331074cb3dee70b395c20b6b2af6aefe63"];
+async function huella(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function puerta() {
+  let k = null;
+  try {
+    const url = new URL(location.href);
+    k = url.searchParams.get("k");
+    if (k) { localStorage.setItem("clave", k); url.searchParams.delete("k"); history.replaceState(null, "", url.pathname + url.search + url.hash); }
+    else k = localStorage.getItem("clave");
+  } catch (e) {}
+  if (k && HUELLAS.includes(await huella(k))) { document.body.classList.remove("cerrado"); abrir(); }
+  else try { localStorage.removeItem("clave"); } catch (e) {}
+}
+function abrir() {
+  fetch("recetas.json").then(r => r.json()).then(datos => {
+    recetas = datos.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
+    armarChips(); dibujar();
+  });
+}
+puerta();
 $("q").addEventListener("input", dibujar);
 $("limpiar").addEventListener("click", () => { $("q").value = ""; dibujar(); $("q").focus(); });
 </script>
